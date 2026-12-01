@@ -1,16 +1,27 @@
 # barfight
 
 ```mermaid
-flowchart LR
+flowchart TD
     pod5([pod5]) --> raw
-    raw(["Basecalled FASTQ"]) --> dorado["Dorado"]
-    raw --> sassy
+    raw(["Basecalled FASTQ"]) --> dorado["Dorado "]
+    raw --> barbell["barbell"]
     dorado --> doracall(["Dorado calls"])
-    sassy --> sassycall(["sassy calls"])
+    barbell --> barbellcall(["barbell calls"])
+    barbell --> barbellfq(["barbell FASTQ"])
+    dorado --> doradofq(["Dorado FASTQ"])
     doracall --> agreement([agreement])
-    sassycall --> agreement
+    barbellcall --> agreement
     doracall --> conflict(["Conflicting or mixed barcoes"])
-    sassycall --> conflict
+    barbellcall --> conflict
+    doradofq --> seqtk[seqtk subseq]
+    seqtk --> dbfq(["Debarcoted FASTQ"])
+    agreement --> seqtk
+    dbfq --> idxpass[(Deacon index for debarcoded reads)]
+    raw --> badfq(["FASTQ with bad barcode"])
+    conflict --> badfq
+    badfq --> Deacon
+    idxpass --> Deacon
+    #badfq --> idxfail[("Deacon index for conflicting reads")]
 ```
 
 ## Barcode hopping and contamination
