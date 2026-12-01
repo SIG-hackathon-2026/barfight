@@ -1,1 +1,16 @@
 # barfight
+
+## Barcode hopping and contamination
+
+Relevant tools:
+
+- [barbell](https://github.com/rickbeeloo/barbell)
+- [sassy](https://github.com/RagnarGrootKoerkamp/sassy)
+
+
+Papers:
+
+- [Sassy paper](https://academic.oup.com/bioinformatics/article/42/5/btag244/8691840)
+- [Deacon paper](https://www.biorxiv.org/content/10.1101/2025.06.09.658732v1.full)
+- [Barcode Crosstalk in ONT Multiplex Sequencing: Quantification and Mitigation Strategies](https://www.biorxiv.org/content/10.64898/2026.03.27.714689v1.full)
+
