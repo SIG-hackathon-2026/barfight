@@ -1,5 +1,18 @@
 # barfight
 
+```mermaid
+flowchart LR
+    pod5([pod5]) --> raw
+    raw(["Basecalled FASTQ"]) --> dorado["Dorado"]
+    raw --> sassy
+    dorado --> doracall(["Dorado calls"])
+    sassy --> sassycall(["sassy calls"])
+    doracall --> agreement([agreement])
+    sassycall --> agreement
+    doracall --> conflict(["Conflicting or mixed barcoes"])
+    sassycall --> conflict
+```
+
 ## Barcode hopping and contamination
 
 Relevant tools:
