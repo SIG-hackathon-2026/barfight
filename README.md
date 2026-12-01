@@ -1,5 +1,7 @@
 # barfight
 
+![Barfight logo](Logo.jpeg)
+
 ```mermaid
 flowchart TD
     pod5([pod5]) --> raw
@@ -30,7 +32,6 @@ Relevant tools:
 - [barbell](https://github.com/rickbeeloo/barbell)
 - [sassy](https://github.com/RagnarGrootKoerkamp/sassy)
 
-
 Papers:
 
 - [Sassy paper](https://academic.oup.com/bioinformatics/article/42/5/btag244/8691840)
@@ -46,4 +47,3 @@ pixi run jupyter lab
 ```
 
 Then open the jupyet notebook in your browser and go to `adapter_identification`
-
