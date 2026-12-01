@@ -21,7 +21,6 @@ flowchart TD
     conflict --> badfq
     badfq --> Deacon
     idxpass --> Deacon
-    #badfq --> idxfail[("Deacon index for conflicting reads")]
 ```
 
 ## Barcode hopping and contamination
