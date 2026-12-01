@@ -1,0 +1,20 @@
+[workspace]
+authors = ["b-brankovics <6728856+b-brankovics@users.noreply.github.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "barfight"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+barbell = ">=0.4.0,<0.5"
+python = ">=3.15.2,<3.16"
+rust = ">=1.100.0,<1.101"
+cargo-binstall = ">=1.29.0,<2"
+pandas = ">=3.1.2,<4"
+biopython = ">=1.88,<2"
+jupyterlab = ">=4.6.6,<5"
+
+[pypi-dependencies]
+sassy-rs = ">=0.3.1, <0.4"

@@ -14,3 +14,13 @@ Papers:
 - [Deacon paper](https://www.biorxiv.org/content/10.1101/2025.06.09.658732v1.full)
 - [Barcode Crosstalk in ONT Multiplex Sequencing: Quantification and Mitigation Strategies](https://www.biorxiv.org/content/10.64898/2026.03.27.714689v1.full)
 
+## Pixi and jupyter notebook
+
+You can use [pixi](https://pixi.prefix.dev/latest/installation/) to setup an environment to check the jupyter notebook.
+
+```bash
+pixi run jupyter lab
+```
+
+Then open the jupyet notebook in your browser and go to `adapter_identification`
+
