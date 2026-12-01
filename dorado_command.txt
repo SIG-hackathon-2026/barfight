@@ -1,0 +1,1 @@
+~/dorado-2.2.0-linux-x64/bin/dorado demux first_10000_reads.fastq --kit-name SQK-RBK114-96 --emit-fastq --emit-summary --threads 8 -o demux_dorado_out

@@ -15,6 +15,7 @@ cargo-binstall = ">=1.29.0,<2"
 pandas = ">=3.1.2,<4"
 biopython = ">=1.88,<2"
 jupyterlab = ">=4.6.6,<5"
+matplotlib = ">=3.10,<4"
 
 [pypi-dependencies]
 sassy-rs = ">=0.3.1, <0.4"
