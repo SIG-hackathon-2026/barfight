@@ -1,5 +1,7 @@
 # barfight
 
+![Barfight logo](Logo.jpeg)
+
 A reproducible **Snakemake** workflow for quantifying barcode contamination, crosstalk, and chimeric reads in Oxford Nanopore Technologies (ONT) multiplexed sequencing data (`SQK-RBK114-96`).
 
 `barfight` compares two independent demultiplexers (**Dorado** and **Barbell**), partitions 100% of input reads into three disjoint FASTQ bins, verifies that debarcoded agreed reads are free of residual rapid-flank adapters using `sassy-rs`, builds per-barcode **Deacon** minimizer indexes, measures background sequence homology across barcodes, and screens conflicting/mixed reads against every index to attribute their true biological sample of origin.
