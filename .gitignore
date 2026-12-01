@@ -1,0 +1,17 @@
+# Snakemake & workflow outputs
+results/
+.snakemake/
+demux_dorado_out/
+logs/
+*.idx
+
+# Scratch exploration outputs
+barbell_test_out/
+barbell_test_out.tsv
+dorado_probe*/
+
+# Python / Pytest / Jupyter
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/

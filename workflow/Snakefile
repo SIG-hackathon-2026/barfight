@@ -1,0 +1,78 @@
+import os
+import shutil
+from snakemake.exceptions import WorkflowError
+
+configfile: os.path.normpath(os.path.join(workflow.basedir, "..", "config", "config.yaml"))
+
+REPO_ROOT = os.path.normpath(os.path.join(workflow.basedir, ".."))
+
+for required_key in ("input_fastq", "outdir", "kit", "dorado"):
+    if required_key not in config or not config[required_key]:
+        raise WorkflowError(f"Missing required config key: {required_key}")
+
+RAW_DORADO_BIN = config.get("dorado", {}).get("bin", "")
+if not RAW_DORADO_BIN:
+    raise WorkflowError("Missing required config key: dorado.bin")
+DORADO_BIN = os.path.expanduser(str(RAW_DORADO_BIN))
+if os.path.isfile(DORADO_BIN) and os.access(DORADO_BIN, os.X_OK):
+    RESOLVED_DORADO = DORADO_BIN
+else:
+    RESOLVED_DORADO = shutil.which(DORADO_BIN)
+if not RESOLVED_DORADO:
+    raise WorkflowError(
+        f"Configured dorado.bin does not exist or is not executable: {DORADO_BIN}"
+    )
+DORADO_BIN = RESOLVED_DORADO
+config["dorado"]["bin"] = DORADO_BIN
+
+INPUT_FASTQ = os.path.expanduser(str(config["input_fastq"]))
+if not os.path.isabs(INPUT_FASTQ) and not os.path.exists(INPUT_FASTQ):
+    candidate_fq = os.path.join(REPO_ROOT, INPUT_FASTQ)
+    if os.path.exists(candidate_fq):
+        INPUT_FASTQ = candidate_fq
+if not os.path.isfile(INPUT_FASTQ):
+    raise WorkflowError(f"Configured input_fastq does not exist: {INPUT_FASTQ}")
+
+OUTDIR = str(config["outdir"]).rstrip("/")
+KIT = str(config["kit"])
+
+barbell_cfg = config.get("barbell", {})
+default_filter = os.path.join(REPO_ROOT, "config", "barbell_filters", f"{KIT}.txt")
+raw_filter = barbell_cfg.get("filter_file") or default_filter
+BARBELL_FILTER_FILE = os.path.expanduser(str(raw_filter))
+if not os.path.isabs(BARBELL_FILTER_FILE) and not os.path.exists(BARBELL_FILTER_FILE):
+    candidate_filter = os.path.join(REPO_ROOT, BARBELL_FILTER_FILE)
+    if os.path.exists(candidate_filter):
+        BARBELL_FILTER_FILE = candidate_filter
+if not os.path.isfile(BARBELL_FILTER_FILE):
+    raise WorkflowError(
+        f"Configured barbell.filter_file does not exist: {BARBELL_FILTER_FILE}"
+    )
+
+ALL_TARGETS = [
+    f"{OUTDIR}/dorado/sequencing_summary.txt",
+    f"{OUTDIR}/dorado/.dorado.done",
+    f"{OUTDIR}/barbell/anno.tsv",
+    f"{OUTDIR}/barbell/filtered.tsv",
+    f"{OUTDIR}/barbell/inspect.txt",
+    f"{OUTDIR}/barbell/.trim.done",
+]
+
+include: "rules/demux.smk"
+
+if os.path.exists(os.path.join(workflow.basedir, "rules", "reconcile.smk")):
+    include: "rules/reconcile.smk"
+
+if os.path.exists(os.path.join(workflow.basedir, "rules", "extract.smk")):
+    include: "rules/extract.smk"
+
+if os.path.exists(os.path.join(workflow.basedir, "rules", "deacon.smk")):
+    include: "rules/deacon.smk"
+
+if os.path.exists(os.path.join(workflow.basedir, "rules", "quantify.smk")):
+    include: "rules/quantify.smk"
+
+
+rule all:
+    input:
+        ALL_TARGETS,

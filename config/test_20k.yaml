@@ -1,0 +1,32 @@
+run_name: "test_20k"
+input_fastq: "first_20000_reads.fastq"
+outdir: "results/test_20k"
+
+kit: "SQK-RBK114-96"
+
+dorado:
+  bin: "~/dorado-2.2.0-linux-x64/bin/dorado"
+  threads: 8
+  extra_args: ""
+
+barbell:
+  threads: 8
+  filter_file: "config/barbell_filters/SQK-RBK114-96.txt"
+  annotate_extra_args: ""
+  filter_extra_args: ""
+  trim_extra_args: ""
+
+reconcile:
+  min_agreed_reads: 5
+  max_residual_adapter_rate: 0.01
+
+deacon:
+  k: 31
+  w: 15
+  abs_threshold: 2
+  rel_threshold: 0.01
+  threads: 4
+  run_baseline_cross_check: true
+  baseline_subsample_reads: 500
+  baseline_seed: 42
+  baseline_warn_rate: 0.05
